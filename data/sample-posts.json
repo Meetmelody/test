@@ -1,0 +1,32 @@
+[
+  {
+    "_id": "sample-1",
+    "title": "Welcome to the Sample Blog",
+    "slug": "welcome-to-sample-blog",
+    "excerpt": "This is sample content shown when Sanity is not configured.",
+    "publishedAt": "2024-01-02T10:00:00Z",
+    "tags": ["intro", "sample"],
+    "body": [
+      {"_type": "block", "style": "h2", "children": [{"_type": "span", "text": "Why am I seeing this?", "marks": []}], "markDefs": []},
+      {"_type": "block", "style": "normal", "children": [{"_type": "span", "text": "Because your Sanity project isn't configured yet, or the API is unreachable.", "marks": []}], "markDefs": []},
+      {"_type": "block", "style": "normal", "children": [{"_type": "span", "text": "Once configured, the blog list and articles will load from your Sanity dataset.", "marks": []}], "markDefs": []}
+    ]
+  },
+  {
+    "_id": "sample-2",
+    "title": "Second Sample Post",
+    "slug": "second-sample-post",
+    "excerpt": "Demonstrating tags and pagination.",
+    "publishedAt": "2024-02-15T09:30:00Z",
+    "tags": ["javascript", "sample"],
+    "body": [
+      {"_type": "block", "style": "normal", "children": [
+        {"_type": "span", "text": "This is another sample post with a ", "marks": []},
+        {"_type": "span", "text": "link", "marks": ["strong", "m1"]},
+        {"_type": "span", "text": ".", "marks": []}
+      ], "markDefs": [
+        {"_key": "m1", "_type": "link", "href": "https://www.sanity.io/"}
+      ]}
+    ]
+  }
+]

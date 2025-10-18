@@ -1,0 +1,20 @@
+# Node & tooling
+node_modules/
+.sanity/**/node_modules/
+.sanity
+.DS_Store
+.env
+.env.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build artifacts
+/dist
+/build
+/.cache
+
+# Editor
+.idea/
+.vscode/
