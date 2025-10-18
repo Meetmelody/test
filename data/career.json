@@ -1,0 +1,136 @@
+{
+  "overview": {
+    "title": "Product Management Overview",
+    "summary": "Product manager with experience in programmatic advertising, education technology, and data products. Led delivery of RTB optimizations, Trading Desk platform, knowledge graph for ad relevance, and A/B testing frameworks."
+  },
+  "experiences": [
+    {
+      "id": "trading-desk",
+      "company": "Shanghai YiGuan Network Technology",
+      "role": "Product Intern",
+      "location": "Shanghai, China",
+      "start": "2017-12",
+      "end": "2018-12",
+      "title": "Programmatic Advertising Trading Desk",
+      "domain": "AdTech",
+      "description": "Programmatic ad trading management optimization platform (Trading Desk).",
+      "responsibilities": [
+        "Market research and requirements analysis",
+        "Product and prototype design",
+        "Coordinate development schedule and testing",
+        "Version management, product review and release",
+        "Complete PRD, flows, wireframes, and user manuals"
+      ],
+      "highlights": [
+        "Improved pacing accuracy via budget control module",
+        "Reduced ops workload with bulk trafficking",
+        "Launched dashboard for campaign performance"
+      ],
+      "kpis": [
+        {"label": "Revenue growth", "value": 0.28, "format": "percent", "viz": "radial"},
+        {"label": "Ops time saved", "value": 0.45, "format": "percent", "viz": "bar"},
+        {"label": "Latency reduction", "value": 0.35, "format": "percent", "viz": "radial"}
+      ]
+    },
+    {
+      "id": "rtb",
+      "company": "Ad Exchange X",
+      "role": "Associate PM",
+      "location": "Shanghai, China",
+      "start": "2018-12",
+      "end": "2019-10",
+      "title": "Real-time Bidding (RTB) System Enhancements",
+      "domain": "AdTech",
+      "description": "Optimized bidder throughput, win-rate, and pacing with throttling and creative audit tooling.",
+      "responsibilities": [
+        "Design request batching and concurrency tuning",
+        "Define bidder cooldown logic for budget compliance",
+        "Instrument metrics and alerting"
+      ],
+      "highlights": [
+        "+15% win-rate on core DSPs",
+        "-20% QPS spikes via throttling"
+      ],
+      "kpis": [
+        {"label": "Win-rate improvement", "value": 0.15, "format": "percent", "viz": "bar"},
+        {"label": "QPS stability", "value": 0.2, "format": "percent", "viz": "radial"}
+      ]
+    },
+    {
+      "id": "knowledge-graph",
+      "company": "DataLab",
+      "role": "Product Manager",
+      "location": "Shanghai, China",
+      "start": "2019-11",
+      "end": "2021-03",
+      "title": "Knowledge Graph for Ad Relevance",
+      "domain": "Data",
+      "description": "Built a knowledge graph connecting users, intents, and content to power targeting and exploration.",
+      "responsibilities": [
+        "Schema design and ontology governance",
+        "Data integration roadmap",
+        "Explorer UI for PMs and analysts"
+      ],
+      "highlights": [
+        "Launched entity linking pipeline",
+        "Shipped relationship explorer"
+      ],
+      "kpis": [
+        {"label": "CTR lift", "value": 0.12, "format": "percent", "viz": "radial"},
+        {"label": "Discovery time reduced", "value": 0.5, "format": "percent", "viz": "bar"}
+      ]
+    },
+    {
+      "id": "ab-testing",
+      "company": "EduTech Co.",
+      "role": "PM",
+      "location": "Shanghai, China",
+      "start": "2021-04",
+      "end": "2022-06",
+      "title": "A/B Testing Platform",
+      "domain": "Experimentation",
+      "description": "Designed an experimentation platform supporting guardrails, sequential testing, and CUPED.",
+      "responsibilities": [
+        "Experiment design templates",
+        "Guardrail metrics and alerting",
+        "Analysis pipelines and report UX"
+      ],
+      "highlights": [
+        "50+ experiments per quarter",
+        "Time-to-decision reduced by 30%"
+      ],
+      "kpis": [
+        {"label": "Time-to-decision", "value": 0.3, "format": "percent", "viz": "bar"},
+        {"label": "Experiment adoption", "value": 0.6, "format": "percent", "viz": "radial"}
+      ]
+    },
+    {
+      "id": "pm-overview",
+      "company": "Various",
+      "role": "Product Manager",
+      "location": "Shanghai, China",
+      "start": "2022-07",
+      "end": "2024-05",
+      "title": "PM Overview",
+      "domain": "Platform",
+      "description": "Portfolio-level PM covering growth, monetization, and experimentation.",
+      "responsibilities": [
+        "Roadmap ownership",
+        "KPI definition and tracking",
+        "Cross-functional leadership"
+      ],
+      "highlights": [
+        "Shipped growth funnels and monetization tweaks"
+      ],
+      "kpis": [
+        {"label": "YoY Growth", "value": 0.42, "format": "percent", "viz": "radial"},
+        {"label": "Revenue impact (CNY)", "value": 12000000, "format": "currency", "viz": "bar"}
+      ]
+    }
+  ],
+  "summaryKpis": [
+    {"label": "YoY Growth", "value": 0.42, "format": "percent", "viz": "bar"},
+    {"label": "Revenue impact (CNY)", "value": 12000000, "format": "currency", "viz": "badge"},
+    {"label": "Performance improvement", "value": 0.35, "format": "percent", "viz": "radial"}
+  ]
+}
