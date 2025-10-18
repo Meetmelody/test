@@ -24,3 +24,83 @@ td{
     text-align: right;
     padding: 15px;
 }
+
+/* Career Experience Section */
+.career {
+    margin: 20px 0 40px;
+}
+.career h2#career-heading {
+    margin: 0 0 8px;
+}
+/* neutralize global p styles inside career */
+.career p {
+    background: transparent;
+    padding: 0;
+    margin: 8px 0;
+}
+
+.career-summary {
+    color: #444;
+    font-size: 14px;
+}
+
+.career-summary-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+    margin: 8px 0 16px;
+}
+
+.metric-box { min-width: 120px; }
+.metric__label { font-size: 12px; color: #555; margin-bottom: 4px; }
+
+.metric { display: inline-flex; align-items: center; justify-content: center; }
+.metric--badge {
+    background: #edf7ed;
+    color: #1b5e20;
+    border: 1px solid #c8e6c9;
+    border-radius: 999px;
+    padding: 4px 8px;
+    font-weight: 600;
+}
+
+.metric--bar { position: relative; min-width: 160px; }
+.metric__bar-track { background: #eee; height: 8px; border-radius: 9999px; overflow: hidden; }
+.metric__bar-fill { background: linear-gradient(90deg, #4caf50, #81c784); height: 100%; width: 0; }
+.metric__value { font-size: 12px; color: #333; margin-left: 8px; }
+
+.metric--radial { position: relative; width: 84px; height: 84px; }
+.radial__bg { stroke: #eee; }
+.radial__fg { stroke: #4caf50; stroke-linecap: round; }
+.radial__text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: bold; color: #333; }
+
+/* Timeline */
+.career-timeline { position: relative; list-style: none; padding-left: 24px; margin: 12px 0 20px; }
+.career-timeline::before { content: ""; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: #ddd; }
+.timeline__item { position: relative; margin: 0 0 12px; padding-left: 8px; }
+.timeline__marker { position: absolute; left: 0; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid #2e7d32; box-sizing: border-box; }
+.timeline__title { font-size: 14px; color: #222; }
+.timeline__company { color: #555; }
+.timeline__time { font-size: 12px; color: #666; }
+
+/* Cards */
+.career-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.experience-card { background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 12px; box-shadow: 0 0 0 rgba(0,0,0,0); }
+.experience-card__title { margin: 0 0 4px; font-size: 16px; }
+.experience-card__meta { margin: 0 0 8px; color: #555; font-size: 12px; }
+.experience-card__meta .sep { color: #888; }
+.experience-card__desc { font-size: 13px; color: #333; }
+.experience-card__resp, .experience-card__highlights { margin: 8px 0; padding-left: 18px; }
+.experience-card__metrics { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 8px; }
+
+@media (prefers-color-scheme: dark) {
+    .career-summary { color: #ccc; }
+    .metric__label { color: #bbb; }
+    .metric__value { color: #ddd; }
+    .timeline__title { color: #eee; }
+    .timeline__company, .timeline__time, .experience-card__meta { color: #bbb; }
+    .experience-card { background: #111; border-color: #333; }
+    .radial__bg { stroke: #333; }
+    .radial__fg { stroke: #81c784; }
+    .metric__bar-track { background: #333; }
+}
