@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Homepage for a modern multi-page personal site with shared navigation and design system." />
+    <title>Alex Morgan — Product Leader</title>
+    <link rel="stylesheet" href="./assets/styles.css" />
+    <script type="module" src="./scripts/main.js" defer></script>
+  </head>
+  <body data-page="home">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header" data-header>
+      <div class="container site-header__row">
+        <a class="brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true">AM</span>
+          <span class="brand__label">Alex Morgan</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" data-nav-toggle>
+          <span class="nav-toggle__label">Menu</span>
+          <span class="nav-toggle__icon" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+        <nav class="site-nav" id="primary-navigation" data-nav>
+          <ul class="site-nav__list">
+            <li><a class="site-nav__link" data-nav-link="home" href="index.html">Home</a></li>
+            <li><a class="site-nav__link" data-nav-link="career" href="career.html">Career</a></li>
+            <li><a class="site-nav__link" data-nav-link="blog" href="blog.html">Blog</a></li>
+            <li><a class="site-nav__link" data-nav-link="personal" href="personal-life.html">Personal Life</a></li>
+          </ul>
+          <a class="button button--primary site-nav__cta" href="#contact">Connect</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="main">
+      <section class="section hero" data-animate>
+        <div class="container hero__inner">
+          <div class="hero__content">
+            <p class="eyebrow">Product Strategy &amp; Design Systems</p>
+            <h1 class="hero__title">Building thoughtful experiences that balance craft with outcomes.</h1>
+            <p class="hero__description">
+              Alex Morgan is a product leader focused on scaling inclusive teams, aligning product strategy, and
+              delivering meaningful customer value through sustainable systems.
+            </p>
+            <div class="hero__actions">
+              <a class="button button--primary" href="career.html">Explore my career</a>
+              <a class="button button--ghost" href="#latest">Browse highlights</a>
+            </div>
+          </div>
+          <aside class="hero__meta card">
+            <img class="hero__badge" src="./assets/images/logo-symbol.svg" alt="" aria-hidden="true" />
+            <h2 class="card__title">Currently</h2>
+            <p class="card__body">Leading product foundations at Lumina Labs, shaping design systems and cross-functional rituals.</p>
+            <dl class="hero__stats">
+              <div class="hero__stat">
+                <dt>Years shaping teams</dt>
+                <dd>12+</dd>
+              </div>
+              <div class="hero__stat">
+                <dt>Products launched</dt>
+                <dd>48</dd>
+              </div>
+              <div class="hero__stat">
+                <dt>Remote friendly</dt>
+                <dd>Yes — EST</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="focus" data-animate>
+        <div class="container">
+          <header class="section__header">
+            <p class="eyebrow">Focus areas</p>
+            <h2 class="section__title">Where strategy, systems, and empathy intersect.</h2>
+            <p class="section__description">
+              From discovery to delivery, I bring clarity to complex problems and ensure teams ship work that feels as
+              good as it performs.
+            </p>
+          </header>
+          <div class="grid grid--3">
+            <article class="card">
+              <h3 class="card__title">Product discovery</h3>
+              <p class="card__body">Rapid experiments, journey mapping, and feedback loops that reveal the highest-impact bets.</p>
+            </article>
+            <article class="card">
+              <h3 class="card__title">Systems thinking</h3>
+              <p class="card__body">Design systems and operating models that compound value and keep teams moving in sync.</p>
+            </article>
+            <article class="card">
+              <h3 class="card__title">Inclusive leadership</h3>
+              <p class="card__body">Building supportive environments with clear rituals, equitable opportunities, and mindful coaching.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--alt" id="latest" data-animate>
+        <div class="container">
+          <header class="section__header">
+            <p class="eyebrow">Latest highlights</p>
+            <h2 class="section__title">Recent wins and learnings.</h2>
+          </header>
+          <div class="grid grid--3">
+            <article class="card card--raised">
+              <span class="tag">Playbook</span>
+              <h3 class="card__title">Scaling rituals across 5 product squads</h3>
+              <p class="card__body">Codified weekly product health checks and decision logs to accelerate alignment for distributed teams.</p>
+              <a class="card__link" href="blog.html#rituals">Read the approach</a>
+            </article>
+            <article class="card card--raised">
+              <span class="tag">Case study</span>
+              <h3 class="card__title">Design system adoption in under 90 days</h3>
+              <p class="card__body">Guided an engineering and design guild toward a unified token-based system with measurable UI consistency.</p>
+              <a class="card__link" href="career.html#design-systems">See metrics</a>
+            </article>
+            <article class="card card--raised">
+              <span class="tag">Writing</span>
+              <h3 class="card__title">Listening tours that lead to clarity</h3>
+              <p class="card__body">How structured listening sessions unearthed the roadmap themes that mattered most to customers.</p>
+              <a class="card__link" href="blog.html#listening-tours">Go to article</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact" data-animate>
+        <div class="container contact">
+          <div class="contact__intro">
+            <p class="eyebrow">Connect</p>
+            <h2 class="section__title">Let’s build what’s next.</h2>
+            <p class="section__description">
+              I’m available for fractional product leadership, advisory work, and collaborations that center people-first
+              experiences.
+            </p>
+          </div>
+          <div class="contact__actions">
+            <a class="button button--primary" href="mailto:hello@alexmorgan.com">hello@alexmorgan.com</a>
+            <a class="button button--ghost" href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a class="button button--ghost" href="blog.html">Read the blog</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" data-animate>
+      <div class="container site-footer__inner">
+        <div class="site-footer__brand">
+          <span class="brand__mark" aria-hidden="true">AM</span>
+          <span>Alex Morgan</span>
+        </div>
+        <nav class="site-footer__nav" aria-label="Secondary">
+          <a href="career.html">Career</a>
+          <a href="blog.html">Blog</a>
+          <a href="personal-life.html">Personal life</a>
+        </nav>
+        <p class="site-footer__note">Made with curiosity and care. © <span data-year></span></p>
+      </div>
+    </footer>
+  </body>
+</html>

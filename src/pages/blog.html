@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Insights and writing from Alex Morgan." />
+    <title>Blog — Alex Morgan</title>
+    <link rel="stylesheet" href="./assets/styles.css" />
+    <script type="module" src="./scripts/main.js" defer></script>
+  </head>
+  <body data-page="blog">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header" data-header>
+      <div class="container site-header__row">
+        <a class="brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true">AM</span>
+          <span class="brand__label">Alex Morgan</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" data-nav-toggle>
+          <span class="nav-toggle__label">Menu</span>
+          <span class="nav-toggle__icon" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+        <nav class="site-nav" id="primary-navigation" data-nav>
+          <ul class="site-nav__list">
+            <li><a class="site-nav__link" data-nav-link="home" href="index.html">Home</a></li>
+            <li><a class="site-nav__link" data-nav-link="career" href="career.html">Career</a></li>
+            <li><a class="site-nav__link" data-nav-link="blog" href="blog.html">Blog</a></li>
+            <li><a class="site-nav__link" data-nav-link="personal" href="personal-life.html">Personal Life</a></li>
+          </ul>
+          <a class="button button--primary site-nav__cta" href="index.html#contact">Connect</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="main">
+      <section class="section hero hero--subpage" data-animate>
+        <div class="container hero__inner">
+          <div class="hero__content">
+            <p class="eyebrow">Writing</p>
+            <h1 class="hero__title">Practical notes from the craft of product leadership.</h1>
+            <p class="hero__description">
+              Essays unpacking the tactics, rituals, and systems that help teams ship meaningful work with confidence.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="featured" data-animate>
+        <div class="container">
+          <header class="section__header">
+            <p class="eyebrow">Featured essays</p>
+            <h2 class="section__title">Field notes worth sharing.</h2>
+          </header>
+          <div class="grid grid--2">
+            <article class="card card--raised" id="rituals">
+              <span class="tag">Playbook</span>
+              <h3 class="card__title">Five rituals for remote product squads</h3>
+              <p class="card__body">
+                How asynchronous decision logs, demo reviews, and weekly context memos keep distributed teams aligned.
+              </p>
+              <a class="card__link" href="#">Download template</a>
+            </article>
+            <article class="card card--raised" id="listening-tours">
+              <span class="tag">Research</span>
+              <h3 class="card__title">Listening tours that lead to clarity</h3>
+              <p class="card__body">A lightweight framework for structuring customer conversations and synthesizing insights quickly.</p>
+              <a class="card__link" href="#">Read the outline</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--alt" id="archive" data-animate>
+        <div class="container">
+          <header class="section__header">
+            <p class="eyebrow">Archive</p>
+            <h2 class="section__title">More perspectives and practices.</h2>
+          </header>
+          <div class="grid grid--3">
+            <article class="card">
+              <h3 class="card__title">Reframing roadmaps around outcomes</h3>
+              <p class="card__body">A simple pattern for connecting strategic bets to customer value with less micromanagement.</p>
+              <span class="card__meta">Strategy · 7 min read</span>
+            </article>
+            <article class="card">
+              <h3 class="card__title">Design critiques people ask to join</h3>
+              <p class="card__body">Bridging design, engineering, and research through collaborative critique formats and facilitation.</p>
+              <span class="card__meta">Collaboration · 6 min read</span>
+            </article>
+            <article class="card">
+              <h3 class="card__title">Metrics that honor product craft</h3>
+              <p class="card__body">Signals that celebrate product quality beyond pure output, from sentiment to adoption curves.</p>
+              <span class="card__meta">Metrics · 8 min read</span>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" data-animate>
+      <div class="container site-footer__inner">
+        <div class="site-footer__brand">
+          <span class="brand__mark" aria-hidden="true">AM</span>
+          <span>Alex Morgan</span>
+        </div>
+        <nav class="site-footer__nav" aria-label="Secondary">
+          <a href="index.html">Home</a>
+          <a href="career.html">Career</a>
+          <a href="personal-life.html">Personal life</a>
+        </nav>
+        <p class="site-footer__note">Sharing as I learn. © <span data-year></span></p>
+      </div>
+    </footer>
+  </body>
+</html>
