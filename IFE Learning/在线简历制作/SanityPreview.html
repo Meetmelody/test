@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sanity Content Snapshot · Melody Zhang</title>
+    <link rel="preload" href="Resume.css" as="style">
+    <link rel="stylesheet" href="Resume.css">
+</head>
+<body>
+<a class="skip-link" href="#snapshot-main">Skip to main content</a>
+<div class="page" role="document">
+    <header class="hero fade-in" role="banner">
+        <div class="hero__identity">
+            <h1 id="snapshot-heading">Sanity Dataset Preview</h1>
+            <p class="hero__tagline">Reference view for the `resume.page` singleton stored in Sanity.</p>
+        </div>
+        <dl class="hero__meta" aria-labelledby="snapshot-heading">
+            <div>
+                <dt>Dataset</dt>
+                <dd>production</dd>
+            </div>
+            <div>
+                <dt>Project ID</dt>
+                <dd>abcd1234</dd>
+            </div>
+            <div>
+                <dt>Document Type</dt>
+                <dd>resume.page</dd>
+            </div>
+            <div>
+                <dt>Source JSON</dt>
+                <dd><a href="../../data/resume-sample.json" target="_blank" rel="noopener">View schema</a></dd>
+            </div>
+        </dl>
+    </header>
+    <main id="snapshot-main" role="main">
+        <section class="summary fade-in" aria-labelledby="snapshot-summary">
+            <h2 id="snapshot-summary">Profile Overview</h2>
+            <p>These fields map one-to-one with the Sanity singleton and power hero copy, contact details, and social proof on the published resume.</p>
+            <ul class="metrics" role="list">
+                <li>
+                    <span class="metrics__value">Melody Zhang</span>
+                    <span class="metrics__label">Product strategist bridging AI research with scalable learning products.</span>
+                </li>
+                <li>
+                    <span class="metrics__value">Remote-ready</span>
+                    <span class="metrics__label">Available for remote or hybrid collaborations from Shanghai.</span>
+                </li>
+                <li>
+                    <span class="metrics__value">melody@example.com</span>
+                    <span class="metrics__label">Primary point of contact for product leadership opportunities.</span>
+                </li>
+            </ul>
+        </section>
+        <section class="skills fade-in" aria-labelledby="snapshot-metrics">
+            <h2 id="snapshot-metrics">Impact Metrics</h2>
+            <div class="table-wrapper" role="region" aria-labelledby="snapshot-metrics">
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th scope="col">Slug</th>
+                        <th scope="col">Metric</th>
+                        <th scope="col">Value</th>
+                        <th scope="col">Timeframe</th>
+                        <th scope="col">Impact Statement</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <th scope="row">conversion-lift</th>
+                        <td>Trial-to-paid conversion uplift</td>
+                        <td aria-label="128 percent">128%</td>
+                        <td>Q1–Q2</td>
+                        <td>Redesigned onboarding experiments produced triple-digit conversion growth.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">experiments-launched</th>
+                        <td>Experiments launched</td>
+                        <td>38</td>
+                        <td>Rolling 12 months</td>
+                        <td>Cross-pod AI personalisation backlog accelerated product learning cadence.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">nps-score</th>
+                        <td>Net Promoter Score</td>
+                        <td>92</td>
+                        <td>Latest cohort</td>
+                        <td>Data-informed tutoring produced industry-leading learner satisfaction.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <section class="experience fade-in" aria-labelledby="snapshot-structure">
+            <h2 id="snapshot-structure">Schema Structure</h2>
+            <article class="experience__item" aria-label="Singleton documents">
+                <header>
+                    <h3>Singletons</h3>
+                    <p class="experience__meta">`profile` document</p>
+                </header>
+                <ul>
+                    <li>Holds contact info, headline positioning, and availability flags.</li>
+                    <li>Mirrors the hero block in the resume layout.</li>
+                </ul>
+            </article>
+            <article class="experience__item" aria-label="Array documents">
+                <header>
+                    <h3>Array fields</h3>
+                    <p class="experience__meta">`metrics`, `skills`, `experience`, `awards`</p>
+                </header>
+                <ul>
+                    <li>Each entry contains fields found in <code>resume-sample.json</code>.</li>
+                    <li>Designed for portable GROQ queries across marketing pages.</li>
+                </ul>
+            </article>
+            <article class="experience__item" aria-label="Automation">
+                <header>
+                    <h3>Automation</h3>
+                    <p class="experience__meta">Webhooks &amp; deployment</p>
+                </header>
+                <ul>
+                    <li>Trigger Vercel or Netlify rebuilds when Sanity content publishes.</li>
+                    <li>Expose the JSON snapshot for programmatic access (e.g., `/data/resume-sample.json`).</li>
+                </ul>
+            </article>
+        </section>
+    </main>
+    <footer class="footer fade-in" role="contentinfo">
+        <p>Last content sync · 18 Oct 2024</p>
+        <nav aria-label="Supplementary">
+            <a href="Resume.html">View live resume</a>
+        </nav>
+    </footer>
+</div>
+</body>
+</html>
