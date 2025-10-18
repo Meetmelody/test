@@ -1,0 +1,13 @@
+{
+  "name": "modern-site-scaffold",
+  "version": "1.0.0",
+  "description": "Modern multi-page personal site scaffold with shared layout and design system.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
