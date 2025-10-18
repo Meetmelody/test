@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Article</title>
+  <link rel="stylesheet" href="../assets/css/blog.css">
+  <script src="../assets/js/sanity-config.js"></script>
+  <script src="../assets/js/sanity-client.js"></script>
+  <script src="../assets/js/portableText.js"></script>
+</head>
+<body>
+<header class="header">
+  <div class="container">
+    <h1><a href="./">My Blog</a></h1>
+  </div>
+</header>
+<main class="container">
+  <div id="status" class="card">Loading article...</div>
+  <article id="article" class="card" style="display:none">
+    <div id="hero" class="hero"></div>
+    <h1 id="title"></h1>
+    <div id="meta" class="post-meta"></div>
+    <div id="tags" class="tags"></div>
+    <p id="excerpt"></p>
+    <div id="body" class="prose"></div>
+  </article>
+
+  <section class="card">
+    <h3>Configuration</h3>
+    <p>Sanity project: <strong id="projectInfo">Not configured</strong></p>
+  </section>
+</main>
+<footer class="footer">If Sanity is offline or not configured, sample content will be shown.</footer>
+
+<script>
+(function(){
+  const statusEl = document.getElementById('status');
+  const articleEl = document.getElementById('article');
+  const heroEl = document.getElementById('hero');
+  const titleEl = document.getElementById('title');
+  const metaEl = document.getElementById('meta');
+  const tagsEl = document.getElementById('tags');
+  const excerptEl = document.getElementById('excerpt');
+  const bodyEl = document.getElementById('body');
+  const projectInfo = document.getElementById('projectInfo');
+
+  const params = new URLSearchParams(location.search);
+  const slug = params.get('slug');
+
+  function setStatus(msg, isError){
+    statusEl.textContent = msg;
+    statusEl.className = isError ? 'card error' : 'card';
+  }
+  function updateProjectInfo(){
+    const cfg = window.SANITY_CONFIG || {};
+    if (cfg.projectId && cfg.dataset) {
+      projectInfo.textContent = `${cfg.projectId}/${cfg.dataset}`;
+    } else {
+      projectInfo.textContent = 'Not configured';
+    }
+  }
+  function render(post){
+    if (!post) {
+      setStatus('Article not found', true);
+      articleEl.style.display = 'none';
+      return;
+    }
+    const date = post.publishedAt ? new Date(post.publishedAt).toLocaleDateString() : '';
+    const heroRef = (post.hero && post.hero.asset && post.hero.asset._ref) || (post.mainImage && post.mainImage.asset && post.mainImage.asset._ref);
+    const heroUrl = heroRef ? SanityClient.imageUrlFromRef(heroRef, {width: 1200}) : '';
+    heroEl.innerHTML = heroUrl ? `<img src="${heroUrl}" alt="">` : '';
+    titleEl.textContent = post.title || '(untitled)';
+    metaEl.textContent = date;
+    tagsEl.innerHTML = (post.tags || []).map(t => `<span class="tag">${t}</span>`).join('');
+    excerptEl.textContent = post.excerpt || '';
+    bodyEl.innerHTML = PortableText.toHTML(post.body || []);
+    statusEl.style.display = 'none';
+    articleEl.style.display = 'block';
+  }
+
+  async function fetchSample(){
+    const res = await fetch('../data/sample-posts.json');
+    if (!res.ok) throw new Error('Failed to load sample data');
+    const data = await res.json();
+    return data.find(p => p.slug === slug);
+  }
+
+  async function load(){
+    updateProjectInfo();
+    if (!slug) {
+      setStatus('Missing slug parameter', true);
+      return;
+    }
+    setStatus('Loading article...');
+    try {
+      const post = await SanityClient.getPostBySlug(slug);
+      render(post);
+    } catch (err) {
+      console.warn('Falling back to sample content:', err);
+      try {
+        const samplePost = await fetchSample();
+        render(samplePost || null);
+        if (!samplePost) setStatus('Article not found in sample content.', true);
+      } catch (e) {
+        setStatus('Unable to load article from Sanity or sample data.', true);
+      }
+    }
+  }
+
+  load();
+})();
+</script>
+</body>
+</html>

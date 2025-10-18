@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog</title>
+  <link rel="stylesheet" href="../assets/css/blog.css">
+  <script src="../assets/js/sanity-config.js"></script>
+  <script src="../assets/js/sanity-client.js"></script>
+  <script src="../assets/js/portableText.js"></script>
+</head>
+<body>
+<header class="header">
+  <div class="container">
+    <h1><a href="./">My Blog</a></h1>
+    <p>Content powered by Sanity CMS (client-side).</p>
+  </div>
+</header>
+
+<main class="container">
+  <div class="toolbar">
+    <label>Filter by tag:
+      <input id="tagInput" type="text" placeholder="e.g. javascript">
+    </label>
+    <button id="applyFilter">Apply</button>
+  </div>
+
+  <div id="status" class="card">Loading posts...</div>
+  <ul id="list" class="post-list"></ul>
+  <div id="pagination" class="toolbar" style="justify-content: space-between;">
+    <button id="prevBtn">Previous</button>
+    <div id="pageInfo"></div>
+    <button id="nextBtn">Next</button>
+  </div>
+
+  <section class="card">
+    <h3>Configuration</h3>
+    <p>Current Sanity project: <strong id="projectInfo">Not configured</strong></p>
+    <p style="font-size: 12px; color: #555">Edit assets/js/sanity-config.js or define window.SANITY_CONFIG before this page loads.</p>
+  </section>
+</main>
+<footer class="footer">If Sanity is offline or not configured, sample content will be shown.</footer>
+
+<script>
+(function(){
+  const listEl = document.getElementById('list');
+  const statusEl = document.getElementById('status');
+  const pageInfoEl = document.getElementById('pageInfo');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const tagInput = document.getElementById('tagInput');
+  const applyFilter = document.getElementById('applyFilter');
+  const projectInfo = document.getElementById('projectInfo');
+
+  const params = new URLSearchParams(location.search);
+  let page = parseInt(params.get('page') || '1', 10);
+  let tag = params.get('tag') || '';
+  tagInput.value = tag;
+
+  function setStatus(msg, isError){
+    statusEl.textContent = msg;
+    statusEl.className = isError ? 'card error' : 'card';
+  }
+
+  function updateProjectInfo(){
+    const cfg = window.SANITY_CONFIG || {};
+    if (cfg.projectId && cfg.dataset) {
+      projectInfo.textContent = `${cfg.projectId}/${cfg.dataset}`;
+    } else {
+      projectInfo.textContent = 'Not configured';
+    }
+  }
+
+  function renderPosts(posts){
+    if (!posts || posts.length === 0) {
+      listEl.innerHTML = '<li class="empty">No posts found.</li>';
+      return;
+    }
+    listEl.innerHTML = posts.map(p => {
+      const date = p.publishedAt ? new Date(p.publishedAt).toLocaleDateString() : '';
+      const tagsHtml = (p.tags || []).map(t => `<span class="tag">${t}</span>`).join('');
+      const hero = p.heroImage ? `<div class="hero"><img src="${SanityClient.imageUrlFromRef(p.heroImage, {width: 800})}" alt=""></div>` : '';
+      return `<li class="card">
+        ${hero}
+        <h2><a href="./article.html?slug=${encodeURIComponent(p.slug)}">${p.title || '(untitled)'} </a></h2>
+        <div class="post-meta">${date}</div>
+        <p>${(p.excerpt || '').slice(0, 200)}</p>
+        <div class="tags">${tagsHtml}</div>
+        <a href="./article.html?slug=${encodeURIComponent(p.slug)}">Read more →</a>
+      </li>`;
+    }).join('');
+  }
+
+  async function fetchSample(){
+    const res = await fetch('../data/sample-posts.json');
+    if (!res.ok) throw new Error('Failed to load sample data');
+    return res.json();
+  }
+
+  async function load(){
+    updateProjectInfo();
+    setStatus('Loading posts...');
+
+    try {
+      const pageSize = 5;
+      const posts = await SanityClient.listPosts({page, pageSize, tag});
+      renderPosts(posts);
+      setStatus(`Showing ${posts.length} post(s)`);
+      prevBtn.disabled = page <= 1;
+      nextBtn.disabled = posts.length < pageSize;
+      pageInfoEl.textContent = `Page ${page}`;
+    } catch (err) {
+      console.warn('Falling back to sample content:', err);
+      try {
+        const sample = await fetchSample();
+        const filtered = tag ? sample.filter(p => (p.tags||[]).includes(tag)) : sample;
+        const pageSize = 5;
+        const start = (page-1)*pageSize;
+        const slice = filtered.slice(start, start + pageSize);
+        renderPosts(slice);
+        setStatus('Showing sample content (Sanity offline or not configured).', true);
+        prevBtn.disabled = page <= 1;
+        nextBtn.disabled = slice.length < pageSize;
+        pageInfoEl.textContent = `Page ${page}`;
+      } catch (e) {
+        setStatus('Unable to load posts from Sanity or sample data.', true);
+      }
+    }
+  }
+
+  prevBtn.addEventListener('click', () => {
+    if (page <= 1) return;
+    page -= 1;
+    const qs = new URLSearchParams({page, tag}).toString();
+    history.replaceState(null, '', `?${qs}`);
+    load();
+  });
+  nextBtn.addEventListener('click', () => {
+    page += 1;
+    const qs = new URLSearchParams({page, tag}).toString();
+    history.replaceState(null, '', `?${qs}`);
+    load();
+  });
+  applyFilter.addEventListener('click', () => {
+    page = 1;
+    tag = tagInput.value.trim();
+    const qs = new URLSearchParams(tag ? {page, tag} : {page}).toString();
+    history.replaceState(null, '', `?${qs}`);
+    load();
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>
