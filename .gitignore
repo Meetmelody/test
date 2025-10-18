@@ -1,0 +1,22 @@
+# OS artefacts
+.DS_Store
+Thumbs.db
+
+# IDE metadata
+.idea/
+.vscode/
+*.iml
+
+# Logs & temp files
+*.log
+*.tmp
+*.cache
+
+# Build directories (future-proofing)
+dist/
+build/
+.out/
+
+# Environment files
+.env
+.env.*

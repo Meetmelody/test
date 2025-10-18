@@ -1,0 +1,119 @@
+{
+  "version": "1.1.0",
+  "generatedAt": "2024-10-18T00:00:00.000Z",
+  "profile": {
+    "name": "Melody Zhang",
+    "headline": "Product strategist bridging AI research with scalable learning products",
+    "email": "melody@example.com",
+    "phone": "+8610086",
+    "location": "Shanghai, China",
+    "portfolio": "https://www.marketin.cn",
+    "openTo": ["Remote", "Hybrid", "Mentorship"]
+  },
+  "metrics": [
+    {
+      "slug": "conversion-lift",
+      "label": "Trial-to-paid conversion uplift",
+      "value": 128,
+      "unit": "%",
+      "timeframe": "Q1–Q2",
+      "impact": "Redesigned onboarding and pricing experiments produced triple-digit conversion growth."
+    },
+    {
+      "slug": "experiments-launched",
+      "label": "Experiments launched",
+      "value": 38,
+      "unit": "",
+      "timeframe": "Rolling 12 months",
+      "impact": "Cross-pod AI personalisation backlog accelerated product learning cadence."
+    },
+    {
+      "slug": "nps-score",
+      "label": "Net Promoter Score",
+      "value": 92,
+      "unit": "",
+      "timeframe": "Latest cohort",
+      "impact": "Cohort care playbooks and data-informed tutoring produced industry-leading learner satisfaction."
+    }
+  ],
+  "skills": [
+    {
+      "name": "Product Discovery",
+      "score": 4.5,
+      "scale": 5,
+      "evidence": "Dual-track rituals reduced scope creep by 30% while increasing roadmap confidence."
+    },
+    {
+      "name": "Experience Design",
+      "score": 4.0,
+      "scale": 5,
+      "evidence": "Rapid prototyping sprints increased lesson completion by 22%."
+    },
+    {
+      "name": "Growth Analytics",
+      "score": 4.5,
+      "scale": 5,
+      "evidence": "Unified SQL + GA4 attribution created executive dashboards used across 3 pods."
+    },
+    {
+      "name": "Team Operations",
+      "score": 4.0,
+      "scale": 5,
+      "evidence": "Codified agile rituals, sustaining an 89% team health satisfaction score."
+    }
+  ],
+  "experience": [
+    {
+      "company": "Shanghai Yiguan Technology",
+      "role": "Product Intern",
+      "category": "Programmatic Advertising",
+      "startDate": "2017-12-01",
+      "endDate": null,
+      "highlights": [
+        "Built feature briefs that increased trading desk adoption by 40%",
+        "Facilitated cross-functional release planning to speed iteration velocity by 18%",
+        "Authored onboarding playbooks enabling 12 customer success partners in under 2 weeks"
+      ]
+    },
+    {
+      "company": "Liulishuo Platinum",
+      "role": "Product Ops Intern",
+      "category": "AI-driven Language Learning",
+      "startDate": "2017-07-01",
+      "endDate": "2017-12-01",
+      "highlights": [
+        "Competitive insights informed adaptive speaking roadmap pivots",
+        "SQL-based learner health monitors reduced high-value churn risk by 24%",
+        "Upsell campaigns beat revenue targets by CNY 680,000"
+      ]
+    },
+    {
+      "company": "UZhengPin Lifestyle",
+      "role": "Content Strategist",
+      "category": "Luxury Re-commerce",
+      "startDate": "2015-07-01",
+      "endDate": "2015-10-01",
+      "highlights": [
+        "Editorial plan gained 500+ subscribers and 1,000 average reads per story",
+        "Weekly social commerce activations grew inquiries by 50% and sales nearly 20%",
+        "Feedback loops informed authentication workflows and retention strategy"
+      ]
+    }
+  ],
+  "awards": [
+    "National College E-commerce Competition – Product Track Bronze",
+    "Zhejiang Challenge Cup Entrepreneurship – Provincial Gold",
+    "WMU University Scholarship – Top 1% GPA (3 consecutive years)"
+  ],
+  "sanity": {
+    "dataset": "production",
+    "projectId": "abcd1234",
+    "documentType": "resume.page",
+    "structure": {
+      "profile": "singleton",
+      "metrics": "array",
+      "experience": "array",
+      "awards": "array"
+    }
+  }
+}
